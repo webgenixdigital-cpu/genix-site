@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genix Sistemas Integrativos</title>
+<meta name="description" content="Genix Sistemas Integrativos: sistema de agendamento e gestão Genix Agenda, sites com catálogo digital integrados ao WhatsApp e apps personalizados para empresas. Poços de Caldas, MG.">
+<link rel="icon" href="assets/simbolo-genix.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  institucional e confiante, de empresa de tecnologia que atende pequenos negócios de perto
+   IDEA   o próprio "G" da logo: blocos digitais (ciano/azul) que se encaixam num arco verde, ou seja, peças que se integram
+   PICTURE no topo, uma composição de produto: agenda do dia + celular com catálogo enviando pedido ao WhatsApp + card de app
+   COLOUR fundo marinho #021230 nas faixas da marca, branco nas seções de leitura; azul #0A5BD9 lidera, ciano #00C2F5 apoia, verde #6BD62A marca ação
+   TYPE   Sora (títulos, geométrica como o lettering da logo) + Inter (texto)
+   LAYOUT hero em duas áreas no laptop (texto à esquerda, composição à direita); no celular empilha: título, composição, botões */
+:root{color-scheme:light dark;
+--navy:#021230;--navy2:#0A1F48;--blue:#0A5BD9;--cyan:#00C2F5;--green:#6BD62A;--wa:#1FAF54;
+--bg:light-dark(#FFFFFF,#06142E);--alt:light-dark(#F2F6FC,#0A1B3B);--card:light-dark(#FFFFFF,#0D2147);
+--ink:light-dark(#0B1B3A,#EEF3FB);--mute:light-dark(#4A5877,#A9B7CF);--line:light-dark(#DFE5EF,#1D3463);
+--blueText:light-dark(#0A5BD9,#5FA0FF);--greenText:light-dark(#2F7A0B,#8BE35A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.08}
+h3{font-size:20px;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
+.dark{background:var(--navy);color:#EEF3FB}
+.dark .mute{color:#B9C6DD}
+.mute{color:var(--mute)}
+.alt{background:var(--alt)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .15s,background .15s;border:1px solid transparent;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.b-wa{background:var(--wa);color:#fff}.b-wa:hover{background:#18934A}
+.b-blue{background:var(--blue);color:#fff}.b-blue:hover{background:#0847AD}
+.b-ghost{border-color:#3A5283;color:#fff}.b-ghost:hover{background:#0B2655}
+.b-line{border-color:var(--line);color:var(--ink);background:var(--card)}
+.wa-ico{width:20px;height:20px;flex:none}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(2,18,48,.94);backdrop-filter:blur(10px);border-bottom:1px solid #12285A}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px;padding-inline:max(5vw,16px);max-width:none}
+.nav img{height:42px;width:auto}
+.nav nav{display:flex;gap:26px;font-size:15px;font-weight:500}
+.nav nav a{color:#D3DCEC;text-decoration:none}.nav nav a:hover{color:#fff}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+/* hero */
+.hero{background:radial-gradient(900px 520px at 85% 20%,#0B3A8C 0,transparent 60%),var(--navy);color:#fff;padding:clamp(48px,7vw,96px) max(5vw,16px) clamp(56px,7vw,104px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,62px);line-height:1.05}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:#C5D0E3;margin-top:22px;max-width:56ch}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;font-size:14px;color:#C5D0E3}
+.tags span{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #1E3768;border-radius:99px}
+.tags i{width:9px;height:9px;border-radius:2px;display:inline-block}
+/* hero composition */
+.comp{position:relative;height:500px}
+.comp .sym{position:absolute;right:-10px;top:-20px;width:300px;opacity:.12;pointer-events:none}
+.agenda{position:absolute;left:0;top:30px;width:74%;background:#fff;color:#0B1B3A;border-radius:18px;padding:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.agenda .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.agenda .hd b{font-family:Sora,system-ui,sans-serif;font-size:16px}
+.agenda .hd small{font-size:13px;color:#4A5877}
+.slot{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:stretch;margin-top:8px}
+.slot time{font-size:13px;font-weight:600;color:#4A5877;padding-top:9px;font-variant-numeric:tabular-nums}
+.slot div{border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.35;border-left:4px solid}
+.slot div small{display:block;font-size:13px;color:#4A5877}
+.s1{background:#E7EFFC;border-color:#0A5BD9}.s2{background:#E3F8FE;border-color:#00A8D6}.s3{background:#EDF9E4;border-color:#55B81F}.s4{background:#F3F5F9;border-color:#C5CEDD}
+.phone{position:absolute;right:0;top:110px;width:232px;height:380px;background:#0B1B3A;border-radius:34px;padding:9px;box-shadow:0 30px 60px -16px rgba(0,0,0,.6)}
+.screen{background:#F7F9FC;border-radius:26px;height:100%;overflow:hidden;color:#0B1B3A;display:flex;flex-direction:column}
+.screen .top{background:linear-gradient(135deg,#0A5BD9,#00C2F5);color:#fff;padding:22px 14px 14px}
+.screen .top b{font-family:Sora,system-ui,sans-serif;font-size:14px;display:block}
+.screen .top small{font-size:13px;opacity:.9}
+.chips{display:flex;gap:6px;padding:10px 12px 4px;font-size:13px}
+.chips span{padding:3px 9px;border-radius:99px;background:#E4EBF6}.chips span:first-child{background:#0B1B3A;color:#fff}
+.item{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:7px 10px 0;padding:9px 8px;background:#fff;border-radius:10px;font-size:13px;line-height:1.3;border:1px solid #E3E8F1}
+.item>span:first-child{flex:1}.item em{font-style:normal;font-weight:600;white-space:nowrap;flex:none}
+.item .add{width:22px;height:22px;border-radius:6px;background:#E7EFFC;color:#0A5BD9;display:grid;place-items:center;font-weight:700;flex:none}
+.item.on{border-color:#6BD62A}.item.on .add{background:#6BD62A;color:#fff}
+.sendbar{margin:auto 12px 12px;background:var(--wa);color:#fff;border-radius:12px;padding:10px;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+.toast{position:absolute;left:8%;bottom:6px;width:58%;background:#0D2A5E;border:1px solid #23498F;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px -14px rgba(0,0,0,.6)}
+.toast .ic{width:38px;height:38px;border-radius:10px;background:var(--green);display:grid;place-items:center;flex:none}
+.toast b{font-size:14px;display:block}.toast small{font-size:13px;color:#B9C6DD}
+@media (prefers-reduced-motion:no-preference){.item.on{animation:pick 3.2s ease-in-out infinite}@keyframes pick{0%,30%{border-color:#E3E8F1}45%,100%{border-color:#6BD62A}}}
+/* section heads */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:48px}
+.kick{font-weight:600;font-size:15px;color:var(--blueText);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.kick i{width:10px;height:10px;border-radius:2px;background:var(--green)}
+.dark .kick{color:#7FB2FF}
+.head p{font-size:18px}
+/* 3 solutions */
+.sols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.sol{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:14px;text-decoration:none;transition:transform .2s,border-color .2s}
+.sol:hover{transform:translateY(-4px);border-color:var(--blue)}
+.ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center}
+.ico svg{width:26px;height:26px}
+.sol .more{margin-top:auto;font-weight:600;color:var(--blueText)}
+/* product blocks */
+.prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.prod h2{margin-bottom:18px}
+.prod .lead{font-size:18px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.f{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.f svg{width:22px;height:22px;flex:none;margin-top:2px}
+.f b{display:block;font-size:15px;margin-bottom:2px}
+.f span{font-size:14px;color:var(--mute);line-height:1.5}
+.dark .f{background:#0A1F48;border-color:#1B3466}.dark .f span{color:#B9C6DD}
+.segs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.seg{border-radius:16px;padding:20px;background:var(--card);border:1px solid var(--line)}
+.seg h3{font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.seg h3 i{width:12px;height:12px;border-radius:3px;flex:none}
+.seg p{font-size:14px;color:var(--mute);line-height:1.55}
+.note{font-size:14px;color:var(--mute);margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.step{padding:24px 22px 0 0}
+.step .n{font-family:Sora,system-ui,sans-serif;font-weight:700;font-size:15px;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--blue);color:#fff;margin-bottom:14px}
+.step p{font-size:15px;color:var(--mute);margin-top:6px}
+.dark .steps{border-color:#1B3466}
+/* catalog flow */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px}
+.fl{position:relative;background:#0A1F48;border:1px solid #1B3466;border-radius:16px;padding:22px}
+.fl .n{font-family:Sora,system-ui,sans-serif;font-weight:700;color:var(--cyan);font-size:14px}
+.fl h3{font-size:17px;margin:8px 0 6px}
+.fl p{font-size:14px;color:#B9C6DD;line-height:1.5}
+.fl:last-child{background:#0E3B24;border-color:#1F6B3E}
+.fl:last-child .n{color:#8BE35A}
+.who{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.who span{padding:8px 14px;border-radius:99px;background:#0A1F48;border:1px solid #1B3466;font-size:14px;color:#D9E2F1}
+/* apps */
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.app{border-radius:18px;padding:26px;background:var(--card);border:1px solid var(--line)}
+.app h3{margin:14px 0 8px;font-size:18px}
+.app p{font-size:15px;color:var(--mute)}
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.why div{padding-top:18px;border-top:3px solid var(--blue)}
+.why div:nth-child(2){border-color:var(--cyan)}.why div:nth-child(3){border-color:var(--green)}.why div:nth-child(4){border-color:#8FA3C7}
+.why h3{font-size:18px;margin-bottom:8px}
+.why p{font-size:15px;color:var(--mute)}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(32px,5vw,72px)}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;font-weight:600;font-size:17px;padding:16px 36px 16px 0;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:24px;color:var(--blueText);font-weight:500}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 18px;color:var(--mute);font-size:16px}
+/* contact */
+.contact{background:linear-gradient(120deg,#0A5BD9 0,#0A3E9E 55%,#021230 100%);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.contact p{color:#DCE6F7;font-size:18px;margin-top:16px}
+.cbox{background:rgba(2,18,48,.55);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:26px;display:grid;gap:12px}
+.cbox a.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.07);text-decoration:none;font-weight:600;min-height:52px}
+.cbox a.opt:hover{background:rgba(255,255,255,.14)}
+.cbox a.opt span{color:#8BE35A;font-size:14px;white-space:nowrap}
+.cbox .num{font-family:Sora,system-ui,sans-serif;font-size:24px;font-weight:700;white-space:nowrap}
+/* footer */
+footer{background:var(--navy);color:#B9C6DD;padding:64px max(5vw,16px) 28px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
+footer img{height:50px;width:auto;margin-bottom:16px}
+footer h4{font-family:Sora,system-ui,sans-serif;color:#fff;font-size:15px;margin:0 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.legal{max-width:1240px;margin:44px auto 0;padding-top:22px;border-top:1px solid #1B2F57;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px}
+.float{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.45)}
+.float svg{width:30px;height:30px}
+/* responsive */
+@media (max-width:1020px){.nav nav{display:none}.why{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.hero .wrap,.prod,.head,.faq,.contact .wrap{grid-template-columns:minmax(0,1fr)}.sols,.apps{grid-template-columns:minmax(0,1fr)}.comp{max-width:520px;width:100%;margin:0 auto}.head{margin-bottom:32px}}
+@media (max-width:600px){.feat,.segs,.flow,.steps,.why,footer .wrap{grid-template-columns:minmax(0,1fr)}
+.comp{height:auto}.agenda{position:relative;top:0;width:calc(100% - 24px);padding:16px}.phone{position:relative;top:auto;margin:-60px 0 0 auto;width:200px;height:auto;border-radius:28px}.screen{height:auto}.sendbar{margin-top:12px}.screen{border-radius:21px}.toast{display:none}
+.nav img{height:34px}.nav .btn span.t{display:none}.nav .btn{padding:0 14px}.ctas .btn{width:100%}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+<div class="wrap">
+<a href="#inicio" aria-label="Genix Sistemas Integrativos, início"><img src="assets/logo-genix.png" alt="Genix Sistemas Integrativos"></a>
+<nav aria-label="Principal">
+<a href="#solucoes">Soluções</a>
+<a href="#agenda">Genix Agenda</a>
+<a href="#catalogo">Catálogo digital</a>
+<a href="#apps">Apps personalizados</a>
+<a href="#contato">Contato</a>
+</nav>
+<a class="btn b-wa wa" data-msg="Olá! Vim pelo site da Genix e gostaria de atendimento." href="#"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg><span class="t">Fale conosco</span></a>
+</div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+<div class="wrap">
+<div>
+<h1>Sistemas que organizam seu atendimento e levam clientes até o seu WhatsApp.</h1>
+<p class="lead">A Genix Sistemas Integrativos desenvolve tecnologia para pequenos negócios e profissionais: um sistema completo de agendamento e gestão, sites com catálogo digital que funcionam como um cartão de visitas interativo e aplicativos sob medida para empresas.</p>
+<div class="ctas">
+<a class="btn b-wa wa" data-msg="Olá! Vim pelo site da Genix e quero conhecer as soluções." href="#"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Falar no WhatsApp</a>
+<a class="btn b-ghost" href="#solucoes">Ver soluções</a>
+</div>
+<div class="tags">
+<span><i style="background:var(--blue)"></i>Agendamento e gestão</span>
+<span><i style="background:var(--cyan)"></i>Catálogo digital</span>
+<span><i style="background:var(--green)"></i>Apps sob medida</span>
+</div>
+</div>
+
+<div class="comp" aria-label="Ilustração: agenda do dia no Genix Agenda e catálogo digital enviando pedido para o WhatsApp">
+<img class="sym" src="assets/simbolo-genix.png" alt="">
+<div class="agenda">
+<div class="hd"><b>Agenda de hoje</b><small>4 atendimentos</small></div>
+<div class="slot"><time>09:00</time><div class="s1">Corte e escova · Ana Paula<small>Profissional: Camila</small></div></div>
+<div class="slot"><time>10:30</time><div class="s2">Design de sobrancelhas · Júlia<small>Agendado pelo link online</small></div></div>
+<div class="slot"><time>13:00</time><div class="s3">Banho e tosa · Thor (porte médio)<small>Com leva e traz</small></div></div>
+<div class="slot"><time>15:30</time><div class="s4">Horário disponível<small>Aberto para agendamento</small></div></div>
+</div>
+<div class="phone" aria-hidden="true">
+<div class="screen">
+<div class="top"><b>Seu negócio</b><small>Catálogo de serviços</small></div>
+<div class="chips"><span>Todos</span><span>Cabelo</span><span>Unhas</span></div>
+<div class="item"><span>Escova modelada</span><em>R$ 60</em><span class="add">+</span></div>
+<div class="item on"><span>Manicure e pedicure</span><em>R$ 55</em><span class="add">✓</span></div>
+<div class="item"><span>Hidratação</span><em>R$ 80</em><span class="add">+</span></div>
+<div class="sendbar"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Enviar pedido</div>
+</div>
+</div>
+<div class="toast">
+<div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#021230" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+<div><b>Novo pedido no WhatsApp</b><small>Atendimento humano confirma</small></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="solucoes">
+<div class="wrap">
+<div class="head">
+<div><div class="kick"><i></i>Nossas soluções</div><h2>Três frentes para o seu negócio funcionar melhor no digital.</h2></div>
+<p class="mute">Do primeiro contato do cliente até a organização da rotina, cada solução resolve uma etapa e todas podem trabalhar juntas.</p>
+</div>
+<div class="sols">
+<a class="sol" href="#agenda">
+<div class="ico" style="background:light-dark(#E7EFFC,#10306B)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--blueText)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 17h6"/></svg></div>
+<h3>Sistema de agendamento e gestão</h3>
+<p class="mute">Genix Agenda: agenda online, clientes, equipe, serviços e financeiro em um só lugar.</p>
+<span class="more">Conhecer o Genix Agenda →</span>
+</a>
+<a class="sol" href="#catalogo">
+<div class="ico" style="background:light-dark(#E3F8FE,#0A3450)"><svg viewBox="0 0 24 24" fill="none" stroke="light-dark(#0088B8,#4FD8FF)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div>
+<h3>Site com catálogo digital</h3>
+<p class="mute">Um cartão de visitas interativo: seus serviços e produtos organizados, com pedidos direto no WhatsApp.</p>
+<span class="more">Conhecer o catálogo →</span>
+</a>
+<a class="sol" href="#apps">
+<div class="ico" style="background:light-dark(#EDF9E4,#16381A)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--greenText)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></div>
+<h3>Apps personalizados</h3>
+<p class="mute">Aplicativos e sistemas sob medida para processos que nenhuma ferramenta pronta resolve.</p>
+<span class="more">Conhecer os apps →</span>
+</a>
+</div>
+</div>
+</section>
+
+<!-- GENIX AGENDA -->
+<section class="band alt" id="agenda">
+<div class="wrap">
+<div class="prod">
+<div>
+<div class="kick"><i></i>Genix Agenda · genixagenda.com.br</div>
+<h2>Agenda, clientes e gestão do seu negócio de atendimento em um só sistema.</h2>
+<p class="lead mute">O Genix Agenda é um sistema online de agendamento e gestão para quem trabalha com horário marcado. Seus clientes agendam sozinhos por um link, a qualquer hora, e você acompanha a agenda de cada profissional, o cadastro dos clientes, os serviços e o financeiro do dia a dia pelo celular ou computador, sem instalar nada.</p>
+<p class="mute" style="margin-top:14px">Feito para substituir o caderno, as planilhas e as conversas soltas no WhatsApp por uma rotina organizada, que libera tempo para atender melhor e ajuda a trazer o cliente de volta.</p>
+<div class="ctas">
+<a class="btn b-blue" href="https://genixagenda.com.br" target="_blank" rel="noopener">Acessar genixagenda.com.br</a>
+<a class="btn b-line wa" data-msg="Olá! Quero conhecer o Genix Agenda (sistema de agendamento e gestão)." href="#"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Pedir demonstração</a>
+</div>
+</div>
+<div class="feat" style="margin-top:0" id="recursos"></div>
+</div>
+
+<div style="margin-top:72px">
+<div class="head" style="margin-bottom:28px">
+<div><div class="kick"><i></i>Segmentos contemplados</div><h2>Para negócios que vivem de horário marcado.</h2></div>
+<p class="mute">O sistema se adapta ao seu nicho: serviços, durações, profissionais e informações do cadastro seguem a forma como cada segmento trabalha.</p>
+</div>
+<div class="segs" id="segmentos" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))"></div>
+<p class="note">O Genix Agenda é voltado a serviços de beleza, bem-estar e atendimento em geral. Clínicas e profissionais da área da saúde não fazem parte do escopo do sistema.</p>
+</div>
+
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>Cadastre seu negócio</h3><p>Serviços, preços, duração e profissionais configurados uma vez.</p></div>
+<div class="step"><div class="n">2</div><h3>Divulgue seu link</h3><p>Coloque o link de agendamento no Instagram, Google e WhatsApp.</p></div>
+<div class="step"><div class="n">3</div><h3>Receba agendamentos</h3><p>O cliente escolhe serviço, profissional e horário livre.</p></div>
+<div class="step"><div class="n">4</div><h3>Acompanhe a gestão</h3><p>Atendimentos, clientes e caixa organizados para decidir melhor.</p></div>
+</div>
+</div>
+</section>
+
+<!-- CATÁLOGO -->
+<section class="band dark" id="catalogo">
+<div class="wrap">
+<div class="prod" style="align-items:center">
+<div>
+<div class="kick"><i></i>Site com catálogo digital</div>
+<h2>Seu cartão de visitas interativo, com pedidos direto no WhatsApp.</h2>
+<p class="lead mute" style="margin-top:18px">Um site leve, rápido e pensado para o celular, que apresenta de forma prática e simples tudo o que você oferece: serviços, produtos, preços, fotos, categorias e links para suas redes. O cliente escolhe o que precisa e o pedido chega organizado no seu WhatsApp, onde você confirma e finaliza o atendimento pessoalmente.</p>
+<div class="who">
+<span>Prestadores de serviço</span><span>Profissionais autônomos</span><span>Representantes comerciais</span><span>Salões e estúdios de beleza</span><span>Produtores e lojas de encomenda</span><span>Pequenos comércios</span>
+</div>
+</div>
+<div class="feat" style="margin-top:0">
+<div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="#00C2F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><div><b>Tudo organizado</b><span>Categorias, filtros, descrições e preços sempre atualizados.</span></div></div>
+<div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="#00C2F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><div><b>Links de redirecionamento</b><span>WhatsApp, Instagram, Google, localização e agenda em um só endereço.</span></div></div>
+<div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="#6BD62A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2M9 20h.01M18 20h.01"/></svg><div><b>Pedido montado pelo cliente</b><span>Itens e quantidades enviados em uma mensagem pronta.</span></div></div>
+<div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="#6BD62A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><div><b>Atendimento humano</b><span>Você confere disponibilidade, combina detalhes e fecha a venda.</span></div></div>
+<div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="#00C2F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/></svg><div><b>Com a sua identidade</b><span>Cores, logo, capa e fotos do seu negócio.</span></div></div>
+<div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="#00C2F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><div><b>Fácil de compartilhar</b><span>Um link para bio, cartão, QR Code e grupos.</span></div></div>
+</div>
+</div>
+
+<h3 style="font-size:22px;margin:64px 0 20px">Como o pedido chega até você</h3>
+<div class="flow">
+<div class="fl"><div class="n">1</div><h3>Cliente abre o link</h3><p>Pelo Instagram, Google, QR Code ou uma mensagem sua.</p></div>
+<div class="fl"><div class="n">2</div><h3>Escolhe serviços ou produtos</h3><p>Navega pelas categorias e adiciona o que precisa.</p></div>
+<div class="fl"><div class="n">3</div><h3>Envia para o WhatsApp</h3><p>A mensagem chega pronta, com itens, valores e observações.</p></div>
+<div class="fl"><div class="n">4</div><h3>Você atende pessoalmente</h3><p>Verifica, confirma e conclui com atendimento humano.</p></div>
+</div>
+<div class="ctas"><a class="btn b-wa wa" data-msg="Olá! Quero um site com catálogo digital para o meu negócio." href="#"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Quero meu catálogo digital</a></div>
+</div>
+</section>
+
+<!-- APPS -->
+<section class="band" id="apps">
+<div class="wrap">
+<div class="head">
+<div><div class="kick"><i></i>Apps personalizados</div><h2>Quando a ferramenta pronta não serve, criamos a sua.</h2></div>
+<p class="mute">Desenvolvemos aplicativos e sistemas sob medida para empresas, a partir da forma como a sua equipe já trabalha. Tecnologia web moderna, em nuvem, acessível no celular e no computador, com acompanhamento do diagnóstico à publicação.</p>
+</div>
+<div class="apps" id="tiposApps"></div>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>Diagnóstico</h3><p>Entendemos o processo, as pessoas envolvidas e o objetivo do app.</p></div>
+<div class="step"><div class="n">2</div><h3>Protótipo</h3><p>Você vê e aprova as telas antes do desenvolvimento.</p></div>
+<div class="step"><div class="n">3</div><h3>Desenvolvimento</h3><p>Construção por etapas, com entregas que você acompanha.</p></div>
+<div class="step"><div class="n">4</div><h3>Publicação e suporte</h3><p>App no ar, equipe orientada e evolução contínua.</p></div>
+</div>
+<div class="ctas"><a class="btn b-blue wa" data-msg="Olá! Tenho interesse em um app personalizado para minha empresa." href="#">Conversar sobre meu projeto</a></div>
+</div>
+</section>
+
+<!-- POR QUE -->
+<section class="band alt">
+<div class="wrap">
+<div class="head">
+<div><div class="kick"><i></i>Por que a Genix</div><h2>Tecnologia simples, feita por quem conhece a rotina de atendimento.</h2></div>
+<p class="mute">Somos de Poços de Caldas, MG, e atendemos negócios de todo o Brasil de forma online, sempre com uma pessoa do outro lado.</p>
+</div>
+<div class="why">
+<div><h3>Experiência de balcão</h3><p>Nossas soluções nascem da vivência real em negócios de atendimento, não só da teoria.</p></div>
+<div><h3>Soluções que se integram</h3><p>Catálogo, agenda e apps conversam entre si e crescem junto com o seu negócio.</p></div>
+<div><h3>Atendimento humano</h3><p>Implantação acompanhada e suporte direto pelo WhatsApp, sem robô no caminho.</p></div>
+<div><h3>Feito para o celular</h3><p>Tudo funciona no navegador, rápido e sem precisar instalar programas.</p></div>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="band">
+<div class="wrap faq">
+<div><div class="kick"><i></i>Perguntas frequentes</div><h2>Antes de começar.</h2><p class="mute" style="margin-top:16px">Não encontrou sua dúvida? Fale com a gente no WhatsApp.</p></div>
+<div>
+<details><summary>Preciso instalar algum programa?</summary><p>Não. O Genix Agenda, os catálogos e os apps funcionam pelo navegador do celular ou do computador.</p></details>
+<details><summary>O catálogo faz a venda sozinho?</summary><p>O catálogo organiza a escolha do cliente e envia o pedido pronto para o seu WhatsApp. A confirmação, o pagamento e os detalhes ficam com você, no atendimento humano.</p></details>
+<details><summary>Posso usar o catálogo junto com o Genix Agenda?</summary><p>Sim. O catálogo pode ser contratado sozinho ou integrado ao Genix Agenda como um recurso adicional, usando os mesmos serviços cadastrados.</p></details>
+<details><summary>Quanto custa um app personalizado?</summary><p>Depende do escopo. Depois do diagnóstico, enviamos uma proposta com etapas, prazos e valores.</p></details>
+<details><summary>Vocês atendem fora de Poços de Caldas?</summary><p>Sim. Todo o atendimento, a implantação e o suporte podem ser feitos de forma online.</p></details>
+</div>
+</div>
+</section>
+
+<!-- CONTATO -->
+<section class="band contact" id="contato">
+<div class="wrap">
+<div>
+<h2>Vamos conversar sobre o seu negócio?</h2>
+<p>Conte o que você precisa e indicamos a solução certa para o seu momento. Atendimento pelo WhatsApp, com uma pessoa da nossa equipe.</p>
+<div class="ctas"><a class="btn b-wa wa" data-msg="Olá! Vim pelo site da Genix e gostaria de atendimento." href="#"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Chamar no WhatsApp</a></div>
+</div>
+<div class="cbox">
+<div><small style="color:#B9C6DD">WhatsApp oficial de atendimento</small><div class="num">(35) 98709-6476</div></div>
+<a class="opt wa" data-msg="Olá! Quero conhecer o Genix Agenda." href="#">Genix Agenda <span>Conversar →</span></a>
+<a class="opt wa" data-msg="Olá! Quero um site com catálogo digital." href="#">Site com catálogo digital <span>Conversar →</span></a>
+<a class="opt wa" data-msg="Olá! Tenho interesse em um app personalizado." href="#">App personalizado <span>Conversar →</span></a>
+<small style="color:#B9C6DD">atendimento@genixsistemasintegrativos.com.br</small>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div><img src="assets/logo-genix.png" alt="Genix Sistemas Integrativos"><p>Sistemas de agendamento e gestão, catálogos digitais e apps personalizados para pequenos negócios e profissionais.</p><p style="margin-top:10px">Poços de Caldas, MG · Brasil</p></div>
+<div><h4>Soluções</h4><ul><li><a href="#agenda">Genix Agenda</a></li><li><a href="#catalogo">Catálogo digital</a></li><li><a href="#apps">Apps personalizados</a></li></ul></div>
+<div><h4>Empresa</h4><ul><li><a href="#inicio">Início</a></li><li><a href="#solucoes">Soluções</a></li><li><a href="#contato">Contato</a></li><li><a href="https://genixagenda.com.br" target="_blank" rel="noopener">genixagenda.com.br</a></li></ul></div>
+<div><h4>Atendimento</h4><ul><li><a class="wa" data-msg="Olá! Vim pelo site da Genix." href="#">WhatsApp (35) 98709-6476</a></li><li style="overflow-wrap:anywhere">atendimento@genixsistemasintegrativos.com.br</li></ul></div>
+</div>
+<div class="legal"><span>© <span id="ano">2026</span> Genix Sistemas Integrativos · genixsistemasintegrativos.com.br</span><span>Todos os direitos reservados</span></div>
+</footer>
+
+<a class="float wa" data-msg="Olá! Vim pelo site da Genix e gostaria de atendimento." href="#" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg></a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.13c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.24-3.27-.68-2.77-1.09-4.52-3.93-4.66-4.11-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.55.79 1.9.86 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></symbol></svg>
+<style>.wa svg,.float svg{color:#fff}.b-line .wa-ico{color:var(--wa)}</style>
+
+<script>
+{
+const FONE='5535987096476';
+for(const a of document.querySelectorAll('a.wa')){
+  a.href='https://wa.me/'+FONE+'?text='+encodeURIComponent(a.dataset.msg||'Olá!');
+  a.target='_blank';a.rel='noopener';
+}
+const ic=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="var(--blueText)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+const recursos=[
+ ['Agendamento online 24h','Link próprio para o cliente escolher serviço, profissional e horário.','<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'],
+ ['Agenda por profissional','Visão do dia e da semana para toda a equipe, sem conflito de horário.','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5M17 4v6M14 7h6"/>'],
+ ['Cadastro de clientes','Histórico de atendimentos, contatos e observações de cada cliente.','<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.7-1.7 2-2.5 3.5-2.5s2.8.8 3.5 2.5M15 10h4M15 14h3"/>'],
+ ['Serviços, pacotes e combos','Preço, duração e categoria de cada serviço, com pacotes de sessões.','<path d="M20 12V7l-8-4-8 4v10l8 4 3-1.5"/><path d="M4 7l8 4 8-4M12 11v10M18 15v6M15 18h6"/>'],
+ ['Lembretes pelo WhatsApp','Confirmações e lembretes que reduzem faltas e esquecimentos.','<path d="M21 12a8.5 8.5 0 0 1-12.6 7.5L3 21l1.5-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/>'],
+ ['Caixa e financeiro','Entradas por atendimento, formas de pagamento e comissões da equipe.','<rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 6V4h12v2"/>'],
+ ['Relatórios de gestão','Faturamento, serviços mais vendidos e clientes que não voltaram.','<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'],
+ ['Vitrine digital integrada','Catálogo dos seus serviços com fotos, ativável como recurso adicional.','<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>']
+];
+document.getElementById('recursos').innerHTML=recursos.map(r=>'<div class="f">'+ic(r[2])+'<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div></div>').join('');
+
+const segmentos=[
+ ['Beleza e cabelo','#0A5BD9','Salões de beleza, cabeleireiros, barbearias, coloristas, tranças e penteados.'],
+ ['Unhas, sobrancelhas e cílios','#00C2F5','Manicures e pedicures, nail designers, designers de sobrancelhas e lash designers.'],
+ ['Estética e spa','#6BD62A','Clínicas de estética, depilação, limpeza de pele, massagens relaxantes e day spas.'],
+ ['Maquiagem e produção','#8FA3C7','Maquiadoras, produção para noivas e eventos, atendimentos em domicílio.'],
+ ['Bem-estar e terapias integrativas','#0A5BD9','Massoterapia, reiki, aromaterapia e outras terapias holísticas de bem-estar.'],
+ ['Pet shop, banho e tosa','#00C2F5','Cadastro do pet ligado ao tutor, porte e pelagem, pacotes e leva e traz com rota para o motorista.'],
+ ['Estúdios e aulas','#6BD62A','Estúdios de tatuagem e piercing, aulas particulares, personal trainers, yoga e dança.'],
+ ['Outros serviços com hora marcada','#8FA3C7','Estética automotiva, fotógrafos, consultorias e qualquer negócio que trabalhe com agenda.']
+];
+document.getElementById('segmentos').innerHTML=segmentos.map(s=>'<div class="seg"><h3><i style="background:'+s[1]+'"></i>'+s[0]+'</h3><p>'+s[2]+'</p></div>').join('');
+
+const apps=[
+ ['App de pedidos e delivery','Cardápio, carrinho e pedidos organizados para restaurantes, lanchonetes e produtores.','#0A5BD9','<path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2M9 20h.01M18 20h.01"/>'],
+ ['Painéis administrativos','Gestão de clientes, assinaturas, cadastros e indicadores da sua operação.','#00A8D6','<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>'],
+ ['Catálogos B2B para representantes','Pedidos de lojistas e revendedores direto no WhatsApp do representante.','#55B81F','<path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3M3 12h18"/>'],
+ ['Áreas de membros e portais','Conteúdos, cursos e materiais exclusivos com acesso por login.','#0A5BD9','<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'],
+ ['Sistemas internos','Controles de estoque, ordens de serviço, cadastros e rotinas da equipe.','#00A8D6','<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'],
+ ['Integrações e automações','Conexão com WhatsApp, pagamentos online e ferramentas que você já usa.','#55B81F','<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>']
+];
+document.getElementById('tiposApps').innerHTML=apps.map(a=>'<div class="app"><div class="ico" style="background:color-mix(in srgb,'+a[2]+' 14%,transparent)"><svg viewBox="0 0 24 24" fill="none" stroke="'+a[2]+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+a[3]+'</svg></div><h3>'+a[0]+'</h3><p>'+a[1]+'</p></div>').join('');
+document.getElementById('ano').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
